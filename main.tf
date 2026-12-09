@@ -6,5 +6,15 @@ resource "azurerm_api_management_email_template" "api_management_email_templates
   resource_group_name = each.value.resource_group_name
   subject             = each.value.subject
   template_name       = each.value.template_name
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
